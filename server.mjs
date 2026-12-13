@@ -16,7 +16,7 @@ const PRESETS = [
   { id: 'table', label: 'Hackathon table', file: 'presets/table.png' },
 ];
 const TYPES = { '.mp4': 'video/mp4', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
-const STATIC = ['/runs/', '/presets/', '/uploads/', '/assets/'];
+const STATIC = ['/runs/', '/presets/', '/uploads/', '/assets/', '/media/', '/app.html'];
 const jobs = new Map(); // run id -> { events: [], clients: Set<res>, done }
 
 const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(body)); };
@@ -100,10 +100,10 @@ http.createServer(async (req, res) => {
     }
     // static: runs/, presets/, uploads/ (and dist/ when built)
     if (STATIC.some((s) => p.startsWith(s)) || p === '/' ) {
-      const rel = p === '/' ? 'dist/index.html' : p.startsWith('/uploads/') ? path.join('cache', p) : p.startsWith('/assets/') ? path.join('dist', p) : p;
+      const rel = p === '/' ? 'dist/index.html' : p === '/app.html' ? 'dist/app.html' : p.startsWith('/uploads/') ? path.join('cache', p) : p.startsWith('/assets/') ? path.join('dist', p) : p;
       const file = path.resolve(root, '.' + path.sep + decodeURIComponent(rel));
       // only files inside the served folders, after decoding (an encoded ..%2f must not climb out, e.g. to .env)
-      const allowed = ['runs', 'presets', path.join('cache', 'uploads'), 'dist'].map((d) => path.join(root, d) + path.sep);
+      const allowed = ['runs', 'presets', 'media', path.join('cache', 'uploads'), 'dist'].map((d) => path.join(root, d) + path.sep);
       if (!allowed.some((d) => file.startsWith(d)) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return json(res, 404, { error: 'not found' });
       const size = fs.statSync(file).size, type = TYPES[path.extname(file)] || 'application/octet-stream';
       const range = req.headers.range?.match(/bytes=(\d*)-(\d*)/); // video seeking

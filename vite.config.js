@@ -6,6 +6,6 @@ const api = 'http://localhost:5173';
 export default defineConfig({
   plugins: [react()],
   publicDir: false,
-  server: { port: 5174, strictPort: true, proxy: { '/api': api, '/runs': api, '/presets': api, '/uploads': api } },
-  build: { outDir: 'dist', emptyOutDir: true },
+  server: { port: 5174, strictPort: true, proxy: { '/api': api, '/runs': api, '/presets': api, '/uploads': api, '/media': api } },
+  build: { outDir: 'dist', emptyOutDir: true, rollupOptions: { input: { main: 'index.html', app: 'app.html' } } },
 });

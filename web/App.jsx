@@ -78,7 +78,7 @@ export default function App() {
   return (
     <div className="ds">
       <aside className="ds-side">
-        <div className="ds-brand"><span className="dot" style={{ color: 'var(--orange)' }}>●</span> Big One</div>
+        <a className="ds-brand" href="/" style={{ textDecoration: 'none', color: 'inherit' }}><span className="dot" style={{ color: 'var(--orange)' }}>●</span> Big One</a>
         <div className="bo-side-sub">The next Bay Area quake, simulated in your room with USGS data, mechanics and FastPAN2.</div>
         <nav className="ds-nav">
           {groups.map((g) => (
