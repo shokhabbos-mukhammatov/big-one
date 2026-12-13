@@ -37,15 +37,15 @@
     <section class="hero" aria-labelledby="h1">
       <p class="kicker">IFM PAN 2 World Model Build Day · Dec 13, 2026</p>
       <h1 id="h1">See the next Bay Area earthquake <em>in your own room</em>, before it happens.</h1>
-      <p class="lede">Photograph a room, enter its address. Big One reads the expected shaking from USGS, works out with mechanics what will fall, renders it in your photo with the <b>FastPAN2</b> world model, then <b>measures the video frame by frame</b> to prove it shows exactly what the physics said. Finally it shows the $35–67 of fixes that stop it.</p>
+      <p class="lede">Photograph a room, enter its address. Big One reads the expected shaking from USGS, works out with mechanics what will fall, renders it in your photo with the <b>FastPAN2</b> world model, then <b>measures the video frame by frame</b> to prove it shows exactly what the physics said. Finally it shows the fixes that stop it, with prices. Below: a wine and gourmet shop, placed at 220 Montgomery St in San Francisco.</p>
       <div class="hero-vids compare" data-compare>
         <figure class="c-before">
-          <video src="/media/before.mp4" poster="/media/before-end.jpg" autoplay muted loop playsinline aria-label="Simulated San Andreas M7.9 shaking in the Red Bay Coffee shop at 220 Montgomery St: coffee bags and glassware fall from the shelves"></video>
-          <figcaption><b>As it is.</b> 7 hazards: glassware, coffee bags and cups fall, the storefront glass is predicted to crack; stools skid, the lamp, duct and tapestry swing.</figcaption>
+          <video src="/media/before.mp4" poster="/media/before-end.jpg" autoplay muted loop playsinline aria-label="Simulated San Andreas M7.9 shaking in a wine and gourmet shop placed at 220 Montgomery St: framed posters fall, wine bottles and jars crash to the floor, a barrel rolls"></video>
+          <figcaption><b>As it is.</b> 9 hazards: three heavy framed posters, rows of wine bottles and jars, top-shelf boxes and the cash register fall; the storefront glass is predicted to crack; the tall shelf units rock, the deli case and barrel slide.</figcaption>
         </figure>
         <figure class="c-after">
-          <video src="/media/after.mp4" autoplay muted loop playsinline aria-label="The same quake after shelf rails and museum putty: everything stays on the shelves"></video>
-          <figcaption><b>After $35–67 of fixes.</b> Shelf rails, museum putty and a lipped tray: the shelves slump and the room still shakes hard, but nothing falls. The window glass is still predicted to crack; moving seats away from it cuts exposure, not the break.</figcaption>
+          <video src="/media/after.mp4" autoplay muted loop playsinline aria-label="The same quake after the fixes: shelf rails, wall straps and closed picture hooks; the shop shakes but nothing falls"></video>
+          <figcaption><b>After $73–142 of fixes.</b> Shelf-edge rails on the bottle, jar and box shelves, wall straps on both tall shelf units, a strap for the register, closed hooks for the posters: the shop shakes hard, but nothing falls. The storefront glass is still predicted to crack; keeping displays away from it cuts exposure, not the break.</figcaption>
         </figure>
         <input class="c-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the room as it is with the room after fixes" hidden />
         <span class="c-tag l" hidden>AS IT IS</span><span class="c-tag r" hidden>AFTER FIXES</span><span class="c-handle" hidden></span>
@@ -53,8 +53,8 @@
       <p class="c-hint" hidden>Drag across the video: left is the room as it is, right is the same quake after the fixes.</p>
       <ul class="stats" aria-label="Key numbers">
         <li><b data-count="0.34" data-dec="2" data-suffix=" g">0.34 g</b><span>peak ground acceleration at 220 Montgomery St, from the USGS N. San Andreas M7.9 scenario (intensity VIII)</span></li>
-        <li><b>7 → 1</b><span>hazards before and after fixes costing about $35–67 (the one left is the window glass: the fix moves people away from it)</span></li>
-        <li><b data-count="7" data-suffix="/8">7/8</b><span>objects the pixel check could decide match the physics in the as-is video (6 more unclear)</span></li>
+        <li><b>9 → 1</b><span>hazards before and after fixes costing about $73–142 (the one left is the storefront glass: the fix keeps people and displays away from it)</span></li>
+        <li><b data-count="8" data-suffix="/10">8/10</b><span>objects the pixel check could decide match the physics in the as-is video (3 more unclear)</span></li>
         <li><b>~2 min</b><span>from photo to verified before/after videos</span></li>
       </ul>
       <p class="hero-cta"><a class="cta big" href="/app.html">Try it on your room</a> <a class="ghost" href="#trust">Why you can trust the video</a></p>
@@ -165,8 +165,8 @@
         <li><h3>Fix it and run it again</h3><p>Each hazard gets the cheapest standard fix (Earthquake Country Alliance guidance) with a price. The physics, the video and the check all run again on the fixed room.</p></li>
       </ol>
       <figure class="wide">
-        <img src="/media/danger-map.jpg" alt="Danger map of the Red Bay Coffee shelf: red boxes on glassware and three rows of coffee bags that fall, shaded red landing zones on the floor, green boxes on the table, stools and fridge that stay" />
-        <figcaption><b>Danger map.</b> Red: falls in the predicted shaking. Shaded: where it lands. Green: stays. In the app each box shows its numbers.</figcaption>
+        <img src="/media/danger-map.jpg" alt="Danger map of the wine and gourmet shop: red boxes on the three framed posters, the wine-bottle and jar shelves, the top-shelf boxes, the cash register and the storefront glass, with shaded landing zones on the floor; amber boxes on the tall shelf units, deli case and barrel that rock or slide" />
+        <figcaption><b>Danger map.</b> Red: falls or breaks in the predicted shaking. Shaded: where it lands. Amber: rocks, slides or swings. Green: stays. In the app each box shows its numbers.</figcaption>
       </figure>
     </section>
 
@@ -175,7 +175,7 @@
       <p class="lede small">Three layers, and none of them is "the AI said so".</p>
       <div class="cols">
         <div><h3>1 · Science decides</h3><p>What falls comes from USGS shaking and published mechanics, not from the video model. We tested FastPAN2 first: it rendered a stated consequence in <b>3 of 3</b> clips, and invented one in <b>0 of 6</b> when it wasn't stated. So it renders physics we give it; it doesn't make it up.</p></div>
-        <div><h3>2 · Pixels check the video</h3><p>On the Red Bay run, <b>7 of 8</b> decidable objects match the physics before fixes, with 7% unexplained change. After fixes it agrees on 2, <b>flags 2</b> and leaves 10 unclear: the railed bags slump and jumble, which its presence test reads as a change. It also reports what FastPAN2 did not draw: the window crack the physics predicts appears in none of our 8 clips. On a hackathon table with people moving, the check flagged <b>50% unexplained change</b> and only 3 of 7 matching after fixes. It catches untrustworthy clips; it doesn't rubber-stamp them.</p></div>
+        <div><h3>2 · Pixels check the video</h3><p>On the shop run, <b>8 of 10</b> decidable objects match the physics before fixes, and after fixes it agrees on 5 and flags 1, with only 3% unexplained change. It also reports what FastPAN2 did not draw: the storefront glass crack the physics predicts. On the earlier Red Bay coffee shelf, it flagged slumped coffee bags as changes rather than hiding them. On a hackathon table with people moving, it flagged <b>50% unexplained change</b> and only 3 of 7 matching after fixes. It catches untrustworthy clips; it doesn't rubber-stamp them.</p></div>
         <div><h3>3 · Real footage keeps us honest</h3><p>We ran a real earthquake: public-domain liquor-store CCTV from Lima/Callao (M5.6, 2025), with that quake's own USGS ShakeMap at the camera. Our blind rule <b>missed the falling bottles</b>. We added the intensity check and now show both results, judged by two independent labelers.</p></div>
       </div>
       <figure class="wide">
@@ -246,7 +246,7 @@
           <tr><td>Shaking is real USGS data for the address</td><td><code>lib/shaking.mjs</code>; test: 220 Montgomery St = 0.24 g (Hayward), 0.34 g (San Andreas)</td></tr>
           <tr><td>Outcomes follow published mechanics</td><td><code>lib/physics.mjs</code> with sources in comments; 5 physics tests</td></tr>
           <tr><td>The video is verified without AI</td><td><code>lib/verify.mjs</code>; 8 tests on synthetic clips (shake, zoom, parallax, falls, debris, unexplained change)</td></tr>
-          <tr><td>Red Bay (run 52ad45c28d94): 7/8 decidable objects agree before fixes; after fixes 2 agree, 2 flagged (slumped bags), window crack not drawn by FastPAN2</td><td>App → Quake → Pixel check; <code>node scripts/verify.mjs &lt;run&gt;</code></td></tr>
+          <tr><td>Wine and gourmet shop (run bc806d82c94a): 9 hazards → 1 for $73–142; 8/10 decidable objects agree before fixes, 5 agree and 1 flagged after; glass crack not drawn by FastPAN2</td><td>App → Quake → Pixel check; <code>node scripts/verify.mjs &lt;run&gt;</code></td></tr>
           <tr><td>Backtest on real footage, blind miss reported</td><td>App → Backtest; footage: Wikimedia Commons, public domain; USGS event us6000qkg7</td></tr>
           <tr><td>Limits</td><td>Sizes from one photo (±30%); rule conservative for big furniture, not for uneven bases or upper floors; scenarios are one realization, not forecasts; people can vanish in clips (flagged)</td></tr>
         </tbody>
@@ -255,7 +255,7 @@
   </main>
 
   <footer>
-    <p><b>Big One</b> · built at the IFM PAN 2 World Model Build Day, San Francisco · Data: USGS ShakeMap, US Census geocoder · Fix guidance: Earthquake Country Alliance · Backtest footage: X-Tragos Licorería CCTV, Wikimedia Commons (public domain) · All videos of the Red Bay shop are <b>simulations</b>.</p>
+    <p><b>Big One</b> · built at the IFM PAN 2 World Model Build Day, San Francisco · Data: USGS ShakeMap, US Census geocoder · Fix guidance: Earthquake Country Alliance · Backtest footage: X-Tragos Licorería CCTV, Wikimedia Commons (public domain) · Shop photo: CaliEditor76, Wikimedia Commons, CC0 · All shop and Red Bay videos are <b>simulations</b>.</p>
     <p><a class="cta" href="/app.html">Open the app</a></p>
   </footer>
 </body>

@@ -11,6 +11,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = +(process.env.PORT || 5173);
 const UPLOADS = path.join(root, 'cache', 'uploads');
 const PRESETS = [
+  { id: 'gourmet', label: 'Wine and gourmet shop (CC0 photo, Wikimedia Commons)', file: 'presets/gourmet.jpg' },
   { id: 'redbay', label: 'Red Bay Coffee shelf (YesSF lobby)', file: 'presets/redbay.png' },
   { id: 'redbay_dias', label: 'Red Bay shelf, with Dias', file: 'presets/redbay_dias.png' },
   { id: 'table', label: 'Hackathon table', file: 'presets/table.png' },

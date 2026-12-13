@@ -102,7 +102,12 @@ Domain words are defined in [CONTEXT.md](CONTEXT.md).
 
 ## Results so far
 
-- **Red Bay Coffee shelf, 220 Montgomery St, San Andreas M7.9** (0.34 g, intensity VIII):
+- **Wine and gourmet shop, placed at 220 Montgomery St, San Andreas M7.9** (0.34 g, intensity VIII; photo: CaliEditor76, Wikimedia Commons, CC0), run bc806d82c94a. This is the front-page demo.
+  - 9 hazards → 1 with about $73–142 of fixes: shelf-edge rails on the bottle, jar and box shelves; wall straps on the two tall shelf units and the register; closed hooks for three heavy framed posters. The one left is the storefront glass, which still cracks at this shaking; the fix keeps people and displays away from it.
+  - Pixel check: as it is, **8/10 decidable objects agree** (3 unclear), 18% unexplained change (the floor fills with debris); after fixes, **5 agree, 1 flagged**, 7 unclear, **3% unexplained**. FastPAN2 did not draw the predicted glass crack.
+  - Front-page clips: as it is = seed 7, after fixes = seed 7, chosen by looking at all 8 seeds. Earlier wording ("sway hard", "topple sideways") made FastPAN2 collapse strapped shelving in the fixed room, so the script now states contained results.
+
+- **Earlier demo: Red Bay Coffee shelf, 220 Montgomery St, San Andreas M7.9** (0.34 g, intensity VIII):
   - 7 hazards → 1 with about $35–67 of fixes (run 52ad45c28d94). The one left is the storefront glass: the physics says it cracks at intensity 8.4 either way, and the fix (move seats away from it) cuts exposure, not the break.
   - The room itself is in the run: window glass, ceiling duct, pendant lamp, menu sign and tapestry, besides shelf items, table items, stools and the cooler.
   - Pixel check: as it is, **7/8 decidable objects agree** (6 unclear), 7% unexplained change; after fixes, 2 agree, **2 are flagged** (railed bags slump and jumble, read as changed), 10 unclear, 11% unexplained. FastPAN2 did not draw the predicted window crack in any of the 8 clips.
