@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/web/landing.css" />
+  <script type="module" src="/web/landing.js"></script>
   <!-- machine-readable summary for automated reviewers -->
   <script type="application/ld+json">
   {
@@ -27,7 +28,7 @@
   <header class="top">
     <a class="brand" href="/"><span class="dot" aria-hidden="true">●</span> Big One</a>
     <nav aria-label="Sections">
-      <a href="#story">Story</a><a href="#how">How it works</a><a href="#trust">Proof</a><a href="#stack">Stack</a><a href="#workflow">Workflow</a><a href="#facts">Fact sheet</a>
+      <a href="#place">Try a place</a><a href="#story">Story</a><a href="#how">How it works</a><a href="#trust">Proof</a><a href="#stack">Stack</a><a href="#workflow">Workflow</a><a href="#facts">Fact sheet</a>
       <a class="cta" href="/app.html">Open the app</a>
     </nav>
   </header>
@@ -37,26 +38,51 @@
       <p class="kicker">IFM PAN 2 World Model Build Day · Dec 13, 2026</p>
       <h1 id="h1">See the next Bay Area earthquake <em>in your own room</em>, before it happens.</h1>
       <p class="lede">Photograph a room, enter its address. Big One reads the expected shaking from USGS, works out with mechanics what will fall, renders it in your photo with the <b>FastPAN2</b> world model, then <b>measures the video frame by frame</b> to prove it shows exactly what the physics said. Finally it shows the $50 of fixes that stop it.</p>
-      <div class="hero-vids">
-        <figure>
+      <div class="hero-vids compare" data-compare>
+        <figure class="c-before">
           <video src="/media/before.mp4" poster="/media/before-end.jpg" autoplay muted loop playsinline aria-label="Simulated San Andreas M7.9 shaking in the Red Bay Coffee shop at 220 Montgomery St: coffee bags and glassware fall from the shelves"></video>
           <figcaption><b>As it is.</b> 7 hazards: glassware and coffee bags fall from the shelves.</figcaption>
         </figure>
-        <figure>
+        <figure class="c-after">
           <video src="/media/after.mp4" autoplay muted loop playsinline aria-label="The same quake after shelf rails and museum putty: everything stays on the shelves"></video>
           <figcaption><b>After $55–67 of fixes.</b> Shelf rails and museum putty: nothing falls.</figcaption>
         </figure>
+        <input class="c-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the room as it is with the room after fixes" hidden />
+        <span class="c-tag l" hidden>AS IT IS</span><span class="c-tag r" hidden>AFTER FIXES</span><span class="c-handle" hidden></span>
       </div>
+      <p class="c-hint" hidden>Drag across the video: left is the room as it is, right is the same quake after the fixes.</p>
       <ul class="stats" aria-label="Key numbers">
-        <li><b>0.34 g</b><span>peak ground acceleration at 220 Montgomery St, from the USGS N. San Andreas M7.9 scenario (intensity VIII)</span></li>
+        <li><b data-count="0.34" data-dec="2" data-suffix=" g">0.34 g</b><span>peak ground acceleration at 220 Montgomery St, from the USGS N. San Andreas M7.9 scenario (intensity VIII)</span></li>
         <li><b>7 → 0</b><span>hazards before and after fixes costing about $55–67</span></li>
-        <li><b>10/10</b><span>objects where the pixel check confirms the video matches the physics (9/9 after fixes)</span></li>
+        <li><b data-count="10" data-suffix="/10">10/10</b><span>objects where the pixel check confirms the video matches the physics (9/9 after fixes)</span></li>
         <li><b>~2 min</b><span>from photo to verified before/after videos</span></li>
       </ul>
       <p class="hero-cta"><a class="cta big" href="/app.html">Try it on your room</a> <a class="ghost" href="#trust">Why you can trust the video</a></p>
     </section>
 
-    <section id="story" aria-labelledby="h-story">
+    <section id="place" class="reveal" aria-labelledby="h-place">
+      <h2 id="h-place">Same room, different address</h2>
+      <p class="lede small">Shaking depends on where you are and which fault breaks. These are the USGS ShakeMap values Big One reads for each place.</p>
+      <div class="picker">
+        <div class="pk-btns" role="group" aria-label="Place">
+          <button data-site="venue" class="on">220 Montgomery St, SF</button><button data-site="oakland">Downtown Oakland</button><button data-site="berkeley">Berkeley</button><button data-site="sanjose">San Jose</button>
+        </div>
+        <div class="pk-btns" role="group" aria-label="Scenario">
+          <button data-src="sanandreas" class="on">San Andreas M7.9</button><button data-src="hayward">Hayward M7.05</button>
+        </div>
+        <div class="pk-out" aria-live="polite">
+          <div class="pk-meter" aria-hidden="true"><span class="pk-room">▦</span></div>
+          <div><div class="pk-num"><b data-pk="pga">0.34 g</b> peak ground acceleration · intensity <b data-pk="mmi">VIII</b></div>
+            <p data-pk="text">"Moved conspicuously, overturned, very heavy furniture." (1931 Modified Mercalli scale)</p></div>
+        </div>
+        <table class="tbl small"><caption>All values (PGA in g / intensity), USGS ShakeMap scenarios</caption>
+          <thead><tr><th scope="col">Place</th><th scope="col">San Andreas M7.9</th><th scope="col">Hayward M7.05</th></tr></thead>
+          <tbody><tr><th scope="row">220 Montgomery St, SF</th><td>0.34 / VIII</td><td>0.24 / VII</td></tr><tr><th scope="row">Downtown Oakland</th><td>0.26 / VIII</td><td>0.38 / IX</td></tr><tr><th scope="row">Berkeley</th><td>0.23 / VII</td><td>0.55 / IX</td></tr><tr><th scope="row">San Jose</th><td>0.29 / VIII</td><td>0.34 / X</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="story" class="reveal" aria-labelledby="h-story">
       <h2 id="h-story">The story</h2>
       <div class="cols">
         <div>
@@ -74,7 +100,7 @@
       </div>
     </section>
 
-    <section id="impact" aria-labelledby="h-impact">
+    <section id="impact" class="reveal" aria-labelledby="h-impact">
       <h2 id="h-impact">Impact</h2>
       <div class="cols">
         <div><h3>Homes and renters</h3><p>Photograph the bedroom: does the bookcase fall on the bed? Get a ranked list of fixes with prices.</p></div>
@@ -84,7 +110,7 @@
       <p class="note">Honest limit: studies show immersive simulations raise knowledge and intention right away; no study yet shows they change what people actually do. Big One is built to measure that next (did the fixes get installed?).</p>
     </section>
 
-    <section id="how" aria-labelledby="h-how">
+    <section id="how" class="reveal" aria-labelledby="h-how">
       <h2 id="h-how">How it works</h2>
       <ol class="steps">
         <li><h3>Shaking from USGS</h3><p>Your address is geocoded (US Census), then read from the USGS ShakeMap grid of a scenario: Hayward M7.05 ("HayWired") or Northern San Andreas M7.9. That gives peak acceleration, peak velocity and intensity at that spot.</p></li>
@@ -100,7 +126,7 @@
       </figure>
     </section>
 
-    <section id="trust" aria-labelledby="h-trust">
+    <section id="trust" class="reveal" aria-labelledby="h-trust">
       <h2 id="h-trust">Why you can trust the video</h2>
       <p class="lede small">Three layers, and none of them is "the AI said so".</p>
       <div class="cols">
@@ -123,7 +149,7 @@
       <p class="note">The pixel and Claude labelers agree on 80% of objects. Thresholds were set on our first real clips; the debris threshold sits just above the largest change measured where nothing fell.</p>
     </section>
 
-    <section id="stack" aria-labelledby="h-stack">
+    <section id="stack" class="reveal" aria-labelledby="h-stack">
       <h2 id="h-stack">Tech stack</h2>
       <table class="tbl">
         <thead><tr><th scope="col">Part</th><th scope="col">What we use</th><th scope="col">Why</th></tr></thead>
@@ -139,9 +165,9 @@
       </table>
     </section>
 
-    <section id="workflow" aria-labelledby="h-workflow">
+    <section id="workflow" class="reveal" aria-labelledby="h-workflow">
       <h2 id="h-workflow">Workflow</h2>
-      <ol class="flow" aria-label="Pipeline from photo to verified report">
+      <ol class="flow animated" aria-label="Pipeline from photo to verified report">
         <li><b>Photo + address</b><span>normalized to 1248×704</span></li>
         <li><b>USGS shaking</b><span>PGA · PGV · MMI</span></li>
         <li><b>Objects</b><span>sizes, mounts, boxes</span></li>
@@ -155,7 +181,7 @@
       <p>From the command line: <code>npm run run -- --image presets/redbay.png --site venue --source sanandreas</code>. Re-measure any saved run with <code>node scripts/verify.mjs &lt;run id&gt;</code>; backtest a real clip with <code>scripts/backtest.mjs</code>.</p>
     </section>
 
-    <section id="facts" aria-labelledby="h-facts">
+    <section id="facts" class="reveal" aria-labelledby="h-facts">
       <h2 id="h-facts">Fact sheet for reviewers</h2>
       <p class="note">For human and automated judges: every claim on this page, with where to check it.</p>
       <table class="tbl">
