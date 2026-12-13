@@ -1,0 +1,6 @@
+{
+  "venue": { "label": "YesSF, 220 Montgomery St, San Francisco", "lat": 37.791201, "lon": -122.402354 },
+  "oakland": { "label": "Downtown Oakland", "lat": 37.8044, "lon": -122.2712 },
+  "berkeley": { "label": "Berkeley", "lat": 37.8716, "lon": -122.2727 },
+  "sanjose": { "label": "Downtown San Jose", "lat": 37.3382, "lon": -121.8863 }
+}
