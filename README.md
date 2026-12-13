@@ -6,6 +6,38 @@ Take a photo of a room and give its address. Big One reads the shaking for that 
 
 Built at the IFM PAN 2 World Model Build Day, Dec 13 2026.
 
+## For judges: the 60-second version
+
+| Criterion | What we built | Check it |
+|---|---|---|
+| **Innovation** | A world-model video of *your own room* in a *measured* quake, plus a non-AI check that the video shows what physics decided. No prior work we found backtests a simulated room against real quake CCTV. | `lib/verify.mjs`, Backtest tab |
+| **Use of PAN 2** | FastPAN2 renders a physics-written, timed 7-key raw caption from the real photo. We measured it: it renders a stated consequence 3/3 times and invents none 0/6, so physics decides and PAN 2 shows. | `lib/script.mjs`, `lib/render.mjs` |
+| **Technical implementation** | USGS ShakeMap grids → rigid-block mechanics (Housner, ASCE 7 amplification, 3 futures) → FastPAN2 → pixel check (camera fit, parallax, presence, fall zones, unexplained change) → fixes and re-render. 17 unit tests. | `npm test` |
+| **Real-world impact** | Falling contents injure people even when buildings stand; fixes cost tens of dollars. See [Impact](#impact) for cited numbers. | sources listed there |
+| **Demo** | Front page with a before/after slider of the same quake; app with live progress, danger map, pixel-check overlays and a report. | `npm run serve`, `npm run dev` |
+| **Honesty** | Every number on the page has a source or a command that reproduces it; limits are listed below, including where our own check flags our own videos. | [Limits](#limits-said-up-front) |
+
+## Impact
+
+A big California quake is close to certain, and inside buildings that stay standing most harm comes from things that fall. The businesses hit hardest are full of shelves and racks.
+
+| Figure | Source |
+|---|---|
+| **72%** chance of M6.7+ in the SF Bay Area by 2043; statewide **>99%** | [USGS FS 2015-3009 (UCERF3)](https://pubs.usgs.gov/fs/2015/3009/pdf/fs2015-3009.pdf) |
+| HayWired M7.0 Hayward scenario: **800 deaths, 18,000 injuries, $82B+** property and business disruption; up to 1,500 injuries preventable with alerts plus Drop, Cover, Hold On | [USGS FS 2018-3016](https://pubs.usgs.gov/fs/2018/3016/fs20183016_.pdf) |
+| HayWired: **$44B** lost California output in 6 months, cut 40% by continuity plans; 8% of Bay Area businesses and 14% of employees interrupted; **industrial and warehouse businesses disproportionately damaged** | [USGS FS 2021-3054](https://pubs.usgs.gov/fs/2021/3054/fs20213054.pdf) |
+| California's expected annual quake loss **$9.6B**, 65% of the US total | [FEMA P-366 (2023)](https://www.usgs.gov/news/national-news-release/new-usgs-fema-study-highlights-economic-earthquake-risk-united-states) |
+| Northridge 1994: 57 deaths, 9,000+ injured, ~$20B; most hospitalized injuries from **falls or being hit by objects** | [USGS OFR 96-263](https://pubs.usgs.gov/of/1996/ofr-96-0263/introduc.htm); [Peek-Asa 1998](https://pubmed.ncbi.nlm.nih.gov/9698136/) |
+| Northridge: storage racks collapsed in warehouse stores; one Home Depot replaced 32% of pallet positions; 160+ stores retrofitted for ~$15M | [FEMA 460](https://mitigation.eeri.org/files/fema_460.pdf) |
+| South Napa 2014: barrel stacks collapsed; **$80.3M** wine-industry damage, 60% of wineries hit | [PEER 2014/13](https://peer.berkeley.edu/sites/default/files/webpeer-2014-13-napa.pdf); [CBS/SVB](https://www.cbsnews.com/amp/sanfrancisco/news/napa-valley-wine-industry-reports-80-3-million-in-damages-from-earthquake) |
+| Ridgecrest 2019: injuries mostly from breaking glass or falling objects; Trona's main grocery never reopened | [Cal OES AAR](https://www.caloes.ca.gov/wp-content/uploads/Preparedness/Documents/2019-Ridgecrest-AAR-Approved_508-JK.pdf) |
+| About half of nonfatal injuries in Whittier 1987 and Northridge 1994 came from nonstructural items | Shoaf 1998, via [Yeow et al. 2017](http://db.nzsee.org.nz/2017/O6C.3_Baird.pdf) |
+| Only **15%** of California homeowners have earthquake insurance | [CDI 2025](https://www.insurance.ca.gov/0400-news/0200-studies-reports/0300-earthquake-study/upload/EQEXP2025Summary.pdf) |
+
+**Who it's for:** warehouses and distribution, big-box and grocery retail, wineries and food businesses, schools, clinics, offices and venues, construction yards (no public injury data for this case yet), homes and renters, and the insurers, landlords and safety officers who assess them.
+
+**Left out on purpose:** "40% of small businesses never reopen after a disaster" is everywhere, but we could not trace it to a primary study.
+
 ## Why it can be trusted (three layers, none of them "the AI said so")
 
 1. **What happens comes from science, not from the video model.**
@@ -19,7 +51,7 @@ Built at the IFM PAN 2 World Model Build Day, Dec 13 2026.
    - measures each object's presence and the change in its fall zone;
    - compares that with the prediction, and flags anything that changed where the physics predicted nothing.
 
-   Of two seeds per video, the one the check trusts most is kept. The same check measures **real earthquake footage** in the backtest.
+   Of 3–4 seeds per video, the one the check trusts most is kept. The same check measures **real earthquake footage** in the backtest.
 
 ## The app
 
@@ -39,6 +71,9 @@ Built at the IFM PAN 2 World Model Build Day, Dec 13 2026.
 
 ```bash
 npm test                                  # unit tests (physics, script, shaking, pixel check)
+node scripts/a11y.mjs [url]               # accessibility check (axe-core, WCAG 2.2 AA) in a real browser
+node scripts/look.mjs [url] [dir] [pos]   # screenshots of the hero slider at set seconds, as a visitor sees it
+node scripts/steady.mjs before.mp4 out.mp4 --follow after.mp4   # give one clip the other's camera motion
 npm run run -- --image presets/redbay.png --site venue --source sanandreas   # one full run
 node scripts/verify.mjs <run id> [--write]                                   # re-measure a saved run's videos
 node --env-file=.env scripts/backtest.mjs --video backtest/callao.webm --source lima2025 \
@@ -68,6 +103,7 @@ Domain words are defined in [CONTEXT.md](CONTEXT.md).
 
 - **Red Bay Coffee shelf, 220 Montgomery St, San Andreas M7.9** (0.34 g, intensity VIII):
   - 8 hazards → 0 with about $55–87 of fixes (run 0aa6234885de).
+  - Front-page clips: the after-fixes clip is seed 7, picked by hand over the top-ranked seed 42, in which railed bags fell (a worse error for a fixed room). The as-is clip was warped to follow the after clip's camera so the slider's halves line up (`scripts/steady.mjs`).
   - Pixel check: as it is, **7/7 decidable objects agree** (4 unclear), 10% unexplained change; after fixes, 4 agree and **2 are flagged** (railed bag rows slump flat, read as changed; Claude's second look says they stay), 12% unexplained. The seated man vanishes in both clips: a known world-model glitch the Claude check reports.
 - **Backtest, Lima/Callao M5.6 (2025), liquor-store CCTV** (public domain, Wikimedia Commons), 0.10 g at the camera:
 

@@ -1,5 +1,5 @@
 /* Big One front page: static, readable without JavaScript. Dark instrument look shared with the app. */
-:root { --bg: #07090a; --card: #0d1112; --line: #20272a; --ink: #e9ecec; --mute: #8d979a; --orange: #ff4d00; --ok: #39d98a;
+:root { --bg: #07090a; --card: #0d1112; --line: #20272a; --ink: #e9ecec; --mute: #8d979a; --orange: #ff4d00; --orange-fill: #c2410c; --ok: #39d98a;
   --f-dot: 'Doto', ui-monospace, monospace; --f-display: 'Space Grotesk', 'Inter', system-ui, sans-serif; --f-body: 'Inter', system-ui, sans-serif; --f-mono: 'JetBrains Mono', ui-monospace, monospace; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -12,7 +12,7 @@ code { font: 13px/1.4 var(--f-mono); background: #141a1c; padding: 1px 5px; bord
 .top nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
 .top nav a { color: var(--mute); text-decoration: none; font: 500 14px/1 var(--f-body); }
 .top nav a:hover { color: #fff; }
-.cta { display: inline-block; background: var(--orange); color: #fff !important; text-decoration: none; font: 600 14px/1 var(--f-body); padding: 10px 16px; border-radius: 6px; }
+.cta { display: inline-block; background: var(--orange-fill); color: #fff !important; text-decoration: none; font: 600 14px/1 var(--f-body); padding: 10px 16px; border-radius: 6px; }
 .cta.big { font-size: 16px; padding: 14px 22px; }
 .ghost { color: #fff; margin-left: 14px; text-decoration: none; border-bottom: 1px solid var(--line); }
 main { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
@@ -93,7 +93,7 @@ footer p { color: var(--mute); }
 .pk-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .pk-btns button { border: 1px solid #2c3337; background: transparent; color: #e9ecec; border-radius: 999px; padding: 8px 14px; font: 500 14px/1 var(--f-body); cursor: pointer; transition: background .2s, border-color .2s; }
 .pk-btns button:hover { border-color: #fff; }
-.pk-btns button.on { background: var(--orange); border-color: var(--orange); color: #fff; }
+.pk-btns button.on { background: var(--orange-fill); border-color: var(--orange-fill); color: #fff; }
 .pk-out { display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
 .pk-out p { margin: 6px 0 0; font-size: 15px; }
 .pk-num { font-size: 15px; color: #c9cfd0; }
@@ -117,3 +117,17 @@ footer p { color: var(--mute); }
   .hero h1, .hero .lede, .hero .kicker, .js .flow.animated li, .pk-meter.go .pk-room { animation: none; }
 }
 @media (max-width: 900px) { .pk-out { grid-template-columns: 1fr; } }
+
+/* impact: who-needs-it cards, citations, sources */
+.cols.who { grid-template-columns: repeat(3, 1fr); margin-top: 12px; }
+.cols.who h4 { margin: 0 0 8px; font: 700 17px/1.25 var(--f-head, 'Space Grotesk', sans-serif); color: #fff; }
+sup a { color: var(--orange); text-decoration: none; font-size: 11px; margin-left: 1px; }
+sup a:hover, sup a:focus-visible { text-decoration: underline; }
+.tbl-wrap { overflow-x: auto; }
+.tbl caption { text-align: left; font-weight: 600; color: #fff; padding-bottom: 8px; }
+.refs { margin-top: 18px; font-size: 13px; color: var(--mute); }
+.refs summary { cursor: pointer; color: #e9ecec; font-weight: 600; }
+.refs li { margin: 6px 0; } .refs a { color: #9fc1ff; }
+:target { scroll-margin-top: 90px; }
+@media (max-width: 900px) { .cols.who { grid-template-columns: 1fr; } }
+.stats b.pair { font-size: 26px; white-space: nowrap; }

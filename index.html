@@ -28,7 +28,7 @@
   <header class="top">
     <a class="brand" href="/"><span class="dot" aria-hidden="true">●</span> Big One</a>
     <nav aria-label="Sections">
-      <a href="#place">Try a place</a><a href="#story">Story</a><a href="#how">How it works</a><a href="#trust">Proof</a><a href="#stack">Stack</a><a href="#workflow">Workflow</a><a href="#facts">Fact sheet</a>
+      <a href="#place">Try a place</a><a href="#story">Story</a><a href="#how">How it works</a><a href="#trust">Proof</a><a href="#stack">Stack</a><a href="#workflow">Workflow</a><a href="#facts">For judges</a>
       <a class="cta" href="/app.html">Open the app</a>
     </nav>
   </header>
@@ -101,13 +101,57 @@
     </section>
 
     <section id="impact" class="reveal" aria-labelledby="h-impact">
-      <h2 id="h-impact">Impact</h2>
-      <div class="cols">
-        <div><h3>Homes and renters</h3><p>Photograph the bedroom: does the bookcase fall on the bed? Get a ranked list of fixes with prices.</p></div>
-        <div><h3>Shops, cafés, schools</h3><p>Retail shelving and glass are where the Red Bay demo breaks. Rails, putty and a tray for about $55–87 take it to zero.</p></div>
-        <div><h3>Landlords and insurers</h3><p>A repeatable, sourced assessment per room, with the evidence on video, and a "same room, different quake" comparison by address.</p></div>
+      <h2 id="h-impact">Impact: why California businesses need this</h2>
+      <p class="note">A big California quake is close to certain. When it comes, most harm inside buildings that stay standing comes from things that fall, and the businesses hit hardest are the ones full of shelves and racks. Every figure below links to its source.</p>
+      <ul class="stats">
+        <li><b data-count="72" data-suffix="%">72%</b><span>chance of a magnitude 6.7+ quake in the SF Bay Area by 2043; statewide it is over 99% (USGS, UCERF3)<sup><a href="#r1">1</a></sup></span></li>
+        <li><b class="pair">800 · 18,000</b><span>deaths and nonfatal injuries in the USGS HayWired scenario, a magnitude 7.0 on the Hayward fault<sup><a href="#r2">2</a></sup></span></li>
+        <li><b data-count="44" data-prefix="$" data-suffix="B">$44B</b><span>California economic output lost in its first 6 months; business continuity plans cut that loss by 40%<sup><a href="#r3">3</a></sup></span></li>
+        <li><b data-count="9.6" data-dec="1" data-prefix="$" data-suffix="B">$9.6B</b><span>California's expected earthquake loss every year, 65% of the US total (FEMA P-366, 2023)<sup><a href="#r4">4</a></sup></span></li>
+      </ul>
+      <h3>Who needs a pre-quake simulation</h3>
+      <div class="cols who">
+        <div><h4>Warehouses and big-box stores</h4><p>In HayWired, <b>industrial and warehouse businesses are damaged out of proportion</b> to their numbers<sup><a href="#r3">3</a></sup>. In Northridge 1994, storage racks collapsed in warehouse stores; one Home Depot replaced 32% of its pallet positions, and the chain retrofitted over 160 stores for about $15M (FEMA 460)<sup><a href="#r5">5</a></sup>.</p></div>
+        <div><h4>Retail, grocery and food</h4><p>In Ridgecrest 2019, the few injuries were mostly <b>from breaking glass or falling objects</b>, and Trona's main grocery store was red-tagged and never reopened<sup><a href="#r6">6</a></sup>. In South Napa 2014, stacked wine barrels and cases collapsed: <b>$80.3M</b> of wine-industry damage, with 60% of wineries hit<sup><a href="#r7">7</a></sup>.</p></div>
+        <div><h4>Schools, clinics, offices, venues</h4><p>Falling contents, ceilings, glass and fixtures caused about <b>half of nonfatal injuries</b> in Whittier 1987 and Northridge 1994<sup><a href="#r8">8</a></sup>, and FEMA expects nonstructural damage to be <b>more than half of the total</b> in future US quakes<sup><a href="#r9">9</a></sup>.</p></div>
+        <div><h4>Construction sites and yards</h4><p>Stacked materials, tool racks and site offices are the same physics problem as a warehouse aisle: a photo of the yard shows which stacks walk, tip or fall at that address, and what to strap first. (No public injury data exists for this case; it is a use we expect, not one we have measured.)</p></div>
+        <div><h4>Homes and renters</h4><p>Only <b>15% of California homeowners</b> carry earthquake insurance (2025)<sup><a href="#r10">10</a></sup>, so most contents losses are paid out of pocket. A $10 rail is cheaper than the deductible.</p></div>
+        <div><h4>Insurers, landlords, safety officers</h4><p>A repeatable, sourced assessment per room, with the evidence on video, a "same room, different quake" view by address, and a fix list with prices to check off.</p></div>
       </div>
-      <p class="note">Honest limit: studies show immersive simulations raise knowledge and intention right away; no study yet shows they change what people actually do. Big One is built to measure that next (did the fixes get installed?).</p>
+      <p>Protective actions pay off: in HayWired, if people got early warning and dropped, covered and held on, <b>up to 1,500 of the 18,000 injuries could be prevented</b><sup><a href="#r2">2</a></sup>. Big One adds the step before that: removing what would fall.</p>
+      <div class="tbl-wrap">
+      <table class="tbl small">
+        <caption>California earthquakes: harm, losses and what fell</caption>
+        <thead><tr><th scope="col">Event</th><th scope="col">Deaths</th><th scope="col">Injuries</th><th scope="col">Losses</th><th scope="col">What fell</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Loma Prieta 1989, M6.9</th><td>63+</td><td>3,757+</td><td>$5.9B+</td><td>—<sup><a href="#r11">11</a></sup></td></tr>
+          <tr><th scope="row">Northridge 1994, M6.7</th><td>57</td><td>9,000+</td><td>~$20B</td><td>Most hospitalized injuries: falls or being hit by objects<sup><a href="#r12">12</a></sup>; warehouse-store racks collapsed<sup><a href="#r5">5</a></sup></td></tr>
+          <tr><th scope="row">South Napa 2014, M6.0</th><td>1–2</td><td>23% of households had someone injured</td><td>$80.3M for wine alone</td><td>Barrel stacks and wine cases<sup><a href="#r7">7</a></sup></td></tr>
+          <tr><th scope="row">Ridgecrest 2019, M7.1</th><td>—</td><td>Few, mostly glass and falling objects</td><td>A town's main grocery closed for good</td><td>Store contents<sup><a href="#r6">6</a></sup></td></tr>
+          <tr><th scope="row">HayWired scenario, M7.0</th><td>800</td><td>18,000</td><td>$82B+ property and business disruption</td><td>8% of Bay Area businesses and 14% of employees interrupted<sup><a href="#r2">2</a>,<a href="#r3">3</a></sup></td></tr>
+          <tr><th scope="row">ShakeOut scenario, M7.8 (south)</th><td>~1,800</td><td>—</td><td>$213B</td><td>—<sup><a href="#r13">13</a></sup></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Honest limits: studies show immersive simulations raise knowledge and intention right away; none yet shows they change what people do. Big One is built to measure that next (did the fixes get installed?). We also leave out a widely repeated figure, "40% of small businesses never reopen after a disaster": we could not trace it to any primary study.</p>
+      <details class="refs">
+        <summary>Sources for this section</summary>
+        <ol>
+          <li id="r1">USGS Fact Sheet 2015-3009, UCERF3 (2015). <a href="https://pubs.usgs.gov/fs/2015/3009/pdf/fs2015-3009.pdf">pubs.usgs.gov/fs/2015/3009</a></li>
+          <li id="r2">USGS Fact Sheet 2018-3016, HayWired scenario (2018). <a href="https://pubs.usgs.gov/fs/2018/3016/fs20183016_.pdf">pubs.usgs.gov/fs/2018/3016</a></li>
+          <li id="r3">USGS Fact Sheet 2021-3054, HayWired societal consequences (2021). <a href="https://pubs.usgs.gov/fs/2021/3054/fs20213054.pdf">pubs.usgs.gov/fs/2021/3054</a></li>
+          <li id="r4">USGS and FEMA, Hazus estimated annualized earthquake losses, FEMA P-366 (2023). <a href="https://www.usgs.gov/news/national-news-release/new-usgs-fema-study-highlights-economic-earthquake-risk-united-states">usgs.gov news release</a>; California share: <a href="https://gis.conservation.ca.gov/server/rest/services/CGS/MS48_AEL_2023/MapServer/info/iteminfo">California Geological Survey</a></li>
+          <li id="r5">FEMA 460, Seismic Considerations for Steel Storage Racks Located in Areas Accessible to the Public (2005). <a href="https://mitigation.eeri.org/files/fema_460.pdf">mitigation.eeri.org</a></li>
+          <li id="r6">Cal OES, 2019 Ridgecrest Earthquake Sequence After Action Report. <a href="https://www.caloes.ca.gov/wp-content/uploads/Preparedness/Documents/2019-Ridgecrest-AAR-Approved_508-JK.pdf">caloes.ca.gov</a></li>
+          <li id="r7">PEER report 2014/13 on the South Napa earthquake <a href="https://peer.berkeley.edu/sites/default/files/webpeer-2014-13-napa.pdf">peer.berkeley.edu</a>; CDC MMWR 64(35) (2015) <a href="https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6435a4.htm">cdc.gov</a>; wine-industry damage: CBS News citing Silicon Valley Bank (2014) <a href="https://www.cbsnews.com/amp/sanfrancisco/news/napa-valley-wine-industry-reports-80-3-million-in-damages-from-earthquake">cbsnews.com</a></li>
+          <li id="r8">Shoaf et al., <i>Disasters</i> (1998), as cited by Yeow, Baird and Ferner, NZSEE (2017). <a href="http://db.nzsee.org.nz/2017/O6C.3_Baird.pdf">db.nzsee.org.nz</a></li>
+          <li id="r9">FEMA E-74, quoted in NEHRP <i>Seismic Waves</i> (Aug 2011). <a href="https://www.nehrp.gov/pdf/SeismicWavesAug11.pdf">nehrp.gov</a></li>
+          <li id="r10">California Department of Insurance, earthquake data call, 2025 experience year. <a href="https://www.insurance.ca.gov/0400-news/0200-studies-reports/0300-earthquake-study/upload/EQEXP2025Summary.pdf">insurance.ca.gov</a></li>
+          <li id="r11">USGS Professional Paper 1551-A, Loma Prieta. <a href="https://www.usgs.gov/publications/loma-prieta-california-earthquake-october-17-1989-strong-ground-motion">usgs.gov</a></li>
+          <li id="r12">USGS Open-File Report 96-263, Northridge <a href="https://pubs.usgs.gov/of/1996/ofr-96-0263/introduc.htm">pubs.usgs.gov</a>; Peek-Asa et al., <i>Int J Epidemiology</i> (1998) <a href="https://pubmed.ncbi.nlm.nih.gov/9698136/">pubmed 9698136</a></li>
+          <li id="r13">USGS Open-File Report 2008-1150, the ShakeOut scenario. <a href="https://www.usgs.gov/publications/shakeout-scenario">usgs.gov</a></li>
+        </ol>
+      </details>
     </section>
 
     <section id="how" class="reveal" aria-labelledby="h-how">
@@ -182,8 +226,19 @@
     </section>
 
     <section id="facts" class="reveal" aria-labelledby="h-facts">
-      <h2 id="h-facts">Fact sheet for reviewers</h2>
-      <p class="note">For human and automated judges: every claim on this page, with where to check it.</p>
+      <h2 id="h-facts">For judges: criteria and evidence</h2>
+      <p class="note">For human and automated judges: each judging criterion, what we did, and where to check it. A plain-text version is at <a href="/llms.txt">/llms.txt</a>.</p>
+      <table class="tbl">
+        <thead><tr><th scope="col">Criterion</th><th scope="col">What Big One does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Innovation</th><td>A world-model video of <em>your</em> room under the shaking USGS expects at <em>your</em> address, plus a non-AI pixel check that proves the video shows what physics decided, and a backtest against real quake CCTV.</td></tr>
+          <tr><th scope="row">Use of PAN 2</th><td>FastPAN2 is the renderer: physics writes a timed 7-key raw caption and FastPAN2 turns the real photo into the quake. We measured that it shows stated consequences (3/3) and invents none (0/6).</td></tr>
+          <tr><th scope="row">Technical implementation</th><td>USGS ShakeMap grids, rigid-block mechanics with ASCE 7 amplification and 3 futures, caption builder, FastPAN2 client with caching, pixel check (camera fit, parallax, presence, fall zones), React app with live progress. 17 unit tests; WCAG 2.2 AA check with 0 violations.</td></tr>
+          <tr><th scope="row">Real-world impact</th><td>California businesses and public places: see <a href="#impact">Impact</a> for the cited risk, injury and loss figures.</td></tr>
+          <tr><th scope="row">Demo and story</th><td>The slider above: the same quake in the same shop, before and after $55–87 of fixes. The app walks Room → Shaking → Hazards → Quake → Fixes → Report.</td></tr>
+        </tbody>
+      </table>
+      <h3>Every claim, and where to check it</h3>
       <table class="tbl">
         <thead><tr><th scope="col">Claim</th><th scope="col">Evidence</th></tr></thead>
         <tbody>

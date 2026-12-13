@@ -105,7 +105,7 @@ export default function App() {
 
       <div className="ds-body dark">
         <div className="ds-top">
-          <span className="ds-crumb">Big One <i>/</i> <b>{crumb}</b></span>
+          <nav aria-label="Breadcrumb" className="ds-crumb">Big One <i>/</i> <b>{crumb}</b></nav>
           <span className="ds-top-r">
             {busy && <span className="ds-busy"><span className="si-spin dark" />{busy}</span>}
             <button className="ds-run-btn" onClick={start} disabled={!site || !!busy}>Run the quake</button>
@@ -160,7 +160,7 @@ function Room({ meta, image, setImage, imageUrl, setImageUrl, site, setSite, sit
         <div className="bo-photos">
           {meta.presets.map((p) => (
             <button key={p.id} className={`bo-photo ${image === p.id ? 'on' : ''}`} onClick={() => { setImage(p.id); setImageUrl(p.url); }}>
-              <img src={p.url} alt={p.label} /><span>{p.label}</span>
+              <img src={p.url} alt="" /><span>{p.label}</span>
             </button>
           ))}
           {!meta.presets.some((p) => p.id === image) && <div className="bo-photo on"><img src={imageUrl} alt="your room" /><span>Your photo</span></div>}
@@ -176,9 +176,9 @@ function Room({ meta, image, setImage, imageUrl, setImageUrl, site, setSite, sit
           <input className="bo-input" placeholder="or type a Bay Area address" value={address} onChange={(e) => setAddress(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && find()} />
           <button className="bo-btn ghost" onClick={find} disabled={!address}>Find</button>
           <span className="label">floor</span>
-          <input className="bo-input bo-num" type="number" min="1" value={floor.n} onChange={(e) => setFloor({ ...floor, n: +e.target.value || 1 })} />
+          <input className="bo-input bo-num" aria-label="Floor number" type="number" min="1" value={floor.n} onChange={(e) => setFloor({ ...floor, n: +e.target.value || 1 })} />
           <span className="label">of</span>
-          <input className="bo-input bo-num" type="number" min="1" value={floor.of} onChange={(e) => setFloor({ ...floor, of: +e.target.value || 1 })} />
+          <input className="bo-input bo-num" aria-label="Floors in the building" type="number" min="1" value={floor.of} onChange={(e) => setFloor({ ...floor, of: +e.target.value || 1 })} />
         </div>
         {geoErr && <div className="bo-note bo-warn">{geoErr}</div>}
       </section>

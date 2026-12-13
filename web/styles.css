@@ -7,7 +7,7 @@
   --card: #fbfbfa;
   --ink: #0d1011;
   --ink-2: #3a4245;
-  --mute: #6f777a;
+  --mute: #5c6467; /* 5:1 on the light sidebar (WCAG AA); the dark body overrides it below */
   --faint: #a9b0b2;
   --line: #d3d8d8;
   --grid: rgba(13, 16, 17, 0.055);
@@ -659,11 +659,11 @@ button { font: inherit; color: inherit; }
 .mk-full .ds-next:hover { border-color: #fff; }
 
 /* ---------------- dashboard dark theme (all steps) ---------------- */
-.ds-body.dark { background: #07090a; color: #e9ecec; }
+.ds-body.dark { background: #07090a; color: #e9ecec; --mute: #9aa3a6; } /* AA contrast on black */
 .ds-body.dark .ds-top { background: rgba(7,9,10,.85); border-bottom-color: #1c2225; }
 .ds-body.dark .ds-crumb b { color: #fff; }
-.ds-body.dark .ds-run-btn { background: var(--orange); }
-.ds-body.dark .ds-run-btn:hover { background: #ff6a26; }
+.ds-body.dark .ds-run-btn { background: #c2410c; } /* white text needs 4.5:1; bright orange gives 3.3 */
+.ds-body.dark .ds-run-btn:hover { background: #a8380a; }
 .ds-body.dark .db-head h1 { color: #fff; }
 .ds-body.dark .db-card { background: rgba(18,21,23,.92); border-color: #23292c; color: #e9ecec; }
 .ds-body.dark .db-label { font: 500 10.5px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #8d979a; }

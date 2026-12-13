@@ -1,0 +1,36 @@
+# Big One
+
+> The next big Bay Area earthquake, simulated in a room you photograph, with proof. Built at the IFM PAN 2 World Model Build Day, San Francisco, Dec 13 2026.
+
+Photo + address -> USGS ShakeMap shaking at that address -> rigid-block mechanics decides what slides, rocks, topples or falls (in 3 futures) -> FastPAN2 (PAN 2 world model) renders exactly that from the real photo -> a pixel check with no AI verifies the video object by object -> cheap fixes with prices -> the room re-simulated after fixes.
+
+## Judging criteria, in one line each
+- Innovation: world-model video of your own room in a measured quake, plus a non-AI check that the video shows what physics decided, plus a backtest against real quake CCTV.
+- Use of PAN 2: FastPAN2 is the renderer of a physics-written, timed 7-key raw caption. Measured: it renders stated consequences 3/3, invents none 0/6.
+- Technical: USGS grids, Housner/Ishiyama tipping, ASCE 7 amplification, 1931 MMI intensity check, FastPAN2 client with caching, pixel check (camera fit, parallax, presence, fall zones, unexplained change), React app with live progress. 17 unit tests; WCAG 2.2 AA check: 0 violations.
+- Impact: see below.
+- Demo: front page before/after slider of the same quake in the same shop; app at /app.html.
+
+## Impact (each figure sourced)
+- 72% chance of M6.7+ in the SF Bay Area by 2043; statewide over 99% (USGS Fact Sheet 2015-3009, UCERF3).
+- HayWired M7.0 Hayward scenario: 800 deaths, 18,000 nonfatal injuries, over $82B property and business disruption (USGS FS 2018-3016). Up to 1,500 injuries preventable with alerts plus Drop, Cover, Hold On.
+- HayWired: $44B lost California output in 6 months; continuity plans cut it 40%; 8% of Bay Area businesses and 14% of employees interrupted; industrial and warehouse businesses disproportionately damaged (USGS FS 2021-3054).
+- California expected annual earthquake loss $9.6B, 65% of the US total (FEMA P-366, 2023).
+- Northridge 1994: 57 deaths, 9,000+ injured, ~$20B (USGS OFR 96-263); most hospitalized injuries from falls or being hit by objects (Peek-Asa et al. 1998); warehouse-store rack collapses, one Home Depot replaced 32% of pallet positions, 160+ stores retrofitted for ~$15M (FEMA 460).
+- South Napa 2014: barrel stacks collapsed; $80.3M wine-industry damage, 60% of wineries hit (PEER 2014/13; CBS citing SVB).
+- Ridgecrest 2019: injuries mostly from breaking glass or falling objects; Trona's main grocery never reopened (Cal OES AAR).
+- About half of nonfatal injuries in Whittier 1987 and Northridge 1994 from nonstructural items (Shoaf et al. 1998 via Yeow et al. 2017).
+- Only 15% of California homeowners have earthquake insurance (CDI, 2025).
+- Avoided on purpose: "40% of small businesses never reopen" (no primary source found).
+
+## Results
+- Red Bay Coffee shelf, 220 Montgomery St, San Andreas M7.9 (0.34 g, intensity VIII): 8 hazards -> 0 for about $55-87. Pixel check: 7/7 decidable objects agree before fixes; after fixes 4 agree, 2 flagged (bag rows slump flat behind rails).
+- Backtest on real CCTV (Callao, Peru, M5.6, public domain): blind rule caught 0% of real falls; with the intensity check, 50% (pixel labels) / 100% (Claude labels); one clip, a sanity check.
+
+## Limits
+- Sizes from one photo (about +-30%). Rule conservative for big furniture, not for uneven bases or upper floors. Scenarios are one realization, not forecasts. People can vanish in world-model clips (flagged by the checks).
+
+## Links
+- Front page: /
+- App: /app.html
+- Code: README.md, lib/ (physics.mjs, script.mjs, render.mjs, verify.mjs), CONTEXT.md (glossary)

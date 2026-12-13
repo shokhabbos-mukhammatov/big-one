@@ -23,10 +23,10 @@ if (cmp) {
 
 // 2. count-up numbers
 const count = (el) => {
-  const to = +el.dataset.count, dec = +(el.dataset.dec ?? 0), suf = el.dataset.suffix ?? '';
+  const to = +el.dataset.count, dec = +(el.dataset.dec ?? 0), suf = el.dataset.suffix ?? '', pre = el.dataset.prefix ?? '';
   if (reduce) return;
   let t0 = null;
-  const step = (t) => { t0 ??= t; const k = Math.min(1, (t - t0) / 1100), e = 1 - (1 - k) ** 3; el.textContent = (to * e).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
+  const step = (t) => { t0 ??= t; const k = Math.min(1, (t - t0) / 1100), e = 1 - (1 - k) ** 3; el.textContent = pre + (to * e).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 };
 

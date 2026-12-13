@@ -6,7 +6,8 @@ import { createRequire } from 'node:module';
 const url = process.argv[2] ?? 'http://localhost:5174/';
 const browser = await chromium.launch({ channel: 'msedge' });
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
-await page.goto(url, { waitUntil: 'networkidle' });
+await page.goto(url, { waitUntil: 'load' });
+await page.waitForTimeout(1500); // videos keep streaming, so wait for load plus a moment, not network idle
 await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core/axe.min.js') });
 const r = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
 for (const v of r.violations) {
