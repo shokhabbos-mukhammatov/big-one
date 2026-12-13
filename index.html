@@ -37,15 +37,15 @@
     <section class="hero" aria-labelledby="h1">
       <p class="kicker">IFM PAN 2 World Model Build Day · Dec 13, 2026</p>
       <h1 id="h1">See the next Bay Area earthquake <em>in your own room</em>, before it happens.</h1>
-      <p class="lede">Photograph a room, enter its address. Big One reads the expected shaking from USGS, works out with mechanics what will fall, renders it in your photo with the <b>FastPAN2</b> world model, then <b>measures the video frame by frame</b> to prove it shows exactly what the physics said. Finally it shows the $55–87 of fixes that stop it.</p>
+      <p class="lede">Photograph a room, enter its address. Big One reads the expected shaking from USGS, works out with mechanics what will fall, renders it in your photo with the <b>FastPAN2</b> world model, then <b>measures the video frame by frame</b> to prove it shows exactly what the physics said. Finally it shows the $35–67 of fixes that stop it.</p>
       <div class="hero-vids compare" data-compare>
         <figure class="c-before">
           <video src="/media/before.mp4" poster="/media/before-end.jpg" autoplay muted loop playsinline aria-label="Simulated San Andreas M7.9 shaking in the Red Bay Coffee shop at 220 Montgomery St: coffee bags and glassware fall from the shelves"></video>
-          <figcaption><b>As it is.</b> 8 hazards: glassware, coffee bags and cups fall; stools skid.</figcaption>
+          <figcaption><b>As it is.</b> 7 hazards: glassware, coffee bags and cups fall, the storefront glass is predicted to crack; stools skid, the lamp, duct and tapestry swing.</figcaption>
         </figure>
         <figure class="c-after">
           <video src="/media/after.mp4" autoplay muted loop playsinline aria-label="The same quake after shelf rails and museum putty: everything stays on the shelves"></video>
-          <figcaption><b>After $55–87 of fixes.</b> Shelf rails, museum putty and a lipped tray: the room still shakes hard, but nothing falls.</figcaption>
+          <figcaption><b>After $35–67 of fixes.</b> Shelf rails, museum putty and a lipped tray: the shelves slump and the room still shakes hard, but nothing falls. The window glass is still predicted to crack; moving seats away from it cuts exposure, not the break.</figcaption>
         </figure>
         <input class="c-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the room as it is with the room after fixes" hidden />
         <span class="c-tag l" hidden>AS IT IS</span><span class="c-tag r" hidden>AFTER FIXES</span><span class="c-handle" hidden></span>
@@ -53,8 +53,8 @@
       <p class="c-hint" hidden>Drag across the video: left is the room as it is, right is the same quake after the fixes.</p>
       <ul class="stats" aria-label="Key numbers">
         <li><b data-count="0.34" data-dec="2" data-suffix=" g">0.34 g</b><span>peak ground acceleration at 220 Montgomery St, from the USGS N. San Andreas M7.9 scenario (intensity VIII)</span></li>
-        <li><b>8 → 0</b><span>hazards before and after fixes costing about $55–87</span></li>
-        <li><b data-count="7" data-suffix="/7">7/7</b><span>objects the pixel check could decide match the physics in the as-is video (4 more unclear)</span></li>
+        <li><b>7 → 1</b><span>hazards before and after fixes costing about $35–67 (the one left is the window glass: the fix moves people away from it)</span></li>
+        <li><b data-count="7" data-suffix="/8">7/8</b><span>objects the pixel check could decide match the physics in the as-is video (6 more unclear)</span></li>
         <li><b>~2 min</b><span>from photo to verified before/after videos</span></li>
       </ul>
       <p class="hero-cta"><a class="cta big" href="/app.html">Try it on your room</a> <a class="ghost" href="#trust">Why you can trust the video</a></p>
@@ -158,9 +158,9 @@
       <h2 id="h-how">How it works</h2>
       <ol class="steps">
         <li><h3>Shaking from USGS</h3><p>Your address is geocoded (US Census), then read from the USGS ShakeMap grid of a scenario: Hayward M7.05 ("HayWired") or Northern San Andreas M7.9. That gives peak acceleration, peak velocity and intensity at that spot.</p></li>
-        <li><h3>Objects from your photo</h3><p>Claude reads the photo: each object's size, what it stands on, its base material, its box in the image and the floor line below it. Every box is drawn on the danger map so you can check it.</p></li>
-        <li><h3>Physics decides what moves</h3><p>Rigid-block mechanics: an object starts rocking at <code>a &gt; g·b/h</code> and slides at <code>a &gt; μg</code>, and it only topples if the shaking is also fast enough (Housner 1963; Ishiyama 1982). Shelf contents feel about 2× the floor shaking (ASCE 7 component amplification). A 1931 Modified Mercalli check covers small loose items. All of it runs in <b>3 futures</b> (about ±0.5 intensity), so the app says "falls in 2 of 3".</p></li>
-        <li><h3>FastPAN2 renders that, and only that</h3><p>The outcomes become a timed raw caption: what falls, at which second, with the camera shaking. FastPAN2 renders it from your photo, two seeds per video.</p></li>
+        <li><h3>Objects and the room itself</h3><p>Claude reads the photo: each object's size, what it stands on, its base material, its box in the image and the floor line below it. It also lists the room's own parts that injure people in quakes: window glass, ceiling tiles, ducts and pipes, pendant lamps, hung decorations (FEMA E-74). Every box is drawn on the danger map so you can check it.</p></li>
+        <li><h3>Physics decides what moves</h3><p>Rigid-block mechanics: an object starts rocking at <code>a &gt; g·b/h</code> and slides at <code>a &gt; μg</code>, and it only topples if the shaking is also fast enough (Housner 1963; Ishiyama 1982). Shelf contents feel about 2× the floor shaking (ASCE 7 component amplification). A 1931 Modified Mercalli check covers small loose items, and the room's own parts follow the intensity scale: window glass breaks from intensity VIII, unbraced ceiling tiles fall from VII (our thresholds, labeled as such). All of it runs in <b>3 futures</b> (about ±0.5 intensity), so the app says "falls in 2 of 3".</p></li>
+        <li><h3>FastPAN2 renders that, and only that</h3><p>The outcomes become a timed raw caption: what falls, at which second, with the camera shaking. FastPAN2 renders it from your photo, 3–4 seeds per video.</p></li>
         <li><h3>A pixel check verifies the video</h3><p>No AI here. Each frame is lined up with the first (undoing shake, zoom and parallax). Then, per object: is it still where it was? Did debris land in its fall zone? Did anything change where the physics said nothing would? The seed the check trusts most is the one you see.</p></li>
         <li><h3>Fix it and run it again</h3><p>Each hazard gets the cheapest standard fix (Earthquake Country Alliance guidance) with a price. The physics, the video and the check all run again on the fixed room.</p></li>
       </ol>
@@ -175,7 +175,7 @@
       <p class="lede small">Three layers, and none of them is "the AI said so".</p>
       <div class="cols">
         <div><h3>1 · Science decides</h3><p>What falls comes from USGS shaking and published mechanics, not from the video model. We tested FastPAN2 first: it rendered a stated consequence in <b>3 of 3</b> clips, and invented one in <b>0 of 6</b> when it wasn't stated. So it renders physics we give it; it doesn't make it up.</p></div>
-        <div><h3>2 · Pixels check the video</h3><p>On the Red Bay run, <b>7 of 7</b> decidable objects match the physics before fixes, with 10% unexplained change. After fixes it agrees on 4 and <b>flags 2</b>: the railed coffee-bag rows slump flat, which its presence test reads as a change (Claude's second look confirms they stay on the shelf). On a hackathon table with people moving, the check flagged <b>50% unexplained change</b> and only 3 of 7 matching after fixes. It catches untrustworthy clips; it doesn't rubber-stamp them.</p></div>
+        <div><h3>2 · Pixels check the video</h3><p>On the Red Bay run, <b>7 of 8</b> decidable objects match the physics before fixes, with 7% unexplained change. After fixes it agrees on 2, <b>flags 2</b> and leaves 10 unclear: the railed bags slump and jumble, which its presence test reads as a change. It also reports what FastPAN2 did not draw: the window crack the physics predicts appears in none of our 8 clips. On a hackathon table with people moving, the check flagged <b>50% unexplained change</b> and only 3 of 7 matching after fixes. It catches untrustworthy clips; it doesn't rubber-stamp them.</p></div>
         <div><h3>3 · Real footage keeps us honest</h3><p>We ran a real earthquake: public-domain liquor-store CCTV from Lima/Callao (M5.6, 2025), with that quake's own USGS ShakeMap at the camera. Our blind rule <b>missed the falling bottles</b>. We added the intensity check and now show both results, judged by two independent labelers.</p></div>
       </div>
       <figure class="wide">
@@ -235,7 +235,7 @@
           <tr><th scope="row">Use of PAN 2</th><td>FastPAN2 is the renderer: physics writes a timed 7-key raw caption and FastPAN2 turns the real photo into the quake. We measured that it shows stated consequences (3/3) and invents none (0/6).</td></tr>
           <tr><th scope="row">Technical implementation</th><td>USGS ShakeMap grids, rigid-block mechanics with ASCE 7 amplification and 3 futures, caption builder, FastPAN2 client with caching, pixel check (camera fit, parallax, presence, fall zones), React app with live progress. 17 unit tests; WCAG 2.2 AA check with 0 violations.</td></tr>
           <tr><th scope="row">Real-world impact</th><td>California businesses and public places: see <a href="#impact">Impact</a> for the cited risk, injury and loss figures.</td></tr>
-          <tr><th scope="row">Demo and story</th><td>The slider above: the same quake in the same shop, before and after $55–87 of fixes. The app walks Room → Shaking → Hazards → Quake → Fixes → Report.</td></tr>
+          <tr><th scope="row">Demo and story</th><td>The slider above: the same quake in the same shop, before and after $35–67 of fixes. The app walks Room → Shaking → Hazards → Quake → Fixes → Report.</td></tr>
         </tbody>
       </table>
       <h3>Every claim, and where to check it</h3>
@@ -246,7 +246,7 @@
           <tr><td>Shaking is real USGS data for the address</td><td><code>lib/shaking.mjs</code>; test: 220 Montgomery St = 0.24 g (Hayward), 0.34 g (San Andreas)</td></tr>
           <tr><td>Outcomes follow published mechanics</td><td><code>lib/physics.mjs</code> with sources in comments; 5 physics tests</td></tr>
           <tr><td>The video is verified without AI</td><td><code>lib/verify.mjs</code>; 8 tests on synthetic clips (shake, zoom, parallax, falls, debris, unexplained change)</td></tr>
-          <tr><td>Red Bay: 7/7 decidable objects agree before fixes; after fixes 4 agree, 2 flagged (slumped bags)</td><td>App → Quake → Pixel check; <code>node scripts/verify.mjs &lt;run&gt;</code></td></tr>
+          <tr><td>Red Bay (run 52ad45c28d94): 7/8 decidable objects agree before fixes; after fixes 2 agree, 2 flagged (slumped bags), window crack not drawn by FastPAN2</td><td>App → Quake → Pixel check; <code>node scripts/verify.mjs &lt;run&gt;</code></td></tr>
           <tr><td>Backtest on real footage, blind miss reported</td><td>App → Backtest; footage: Wikimedia Commons, public domain; USGS event us6000qkg7</td></tr>
           <tr><td>Limits</td><td>Sizes from one photo (±30%); rule conservative for big furniture, not for uneven bases or upper floors; scenarios are one realization, not forecasts; people can vanish in clips (flagged)</td></tr>
         </tbody>

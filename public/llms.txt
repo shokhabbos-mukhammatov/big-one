@@ -24,7 +24,7 @@ Photo + address -> USGS ShakeMap shaking at that address -> rigid-block mechanic
 - Avoided on purpose: "40% of small businesses never reopen" (no primary source found).
 
 ## Results
-- Red Bay Coffee shelf, 220 Montgomery St, San Andreas M7.9 (0.34 g, intensity VIII): 8 hazards -> 0 for about $55-87. Pixel check: 7/7 decidable objects agree before fixes; after fixes 4 agree, 2 flagged (bag rows slump flat behind rails).
+- Red Bay Coffee shelf, 220 Montgomery St, San Andreas M7.9 (0.34 g, intensity VIII): 7 hazards -> 1 for about $35-67 (the window glass still cracks; the fix keeps people away). Pixel check: 7/8 decidable objects agree before fixes; after fixes 2 agree, 2 flagged (bags slump behind rails), 10 unclear. The room itself counts: glass, ceiling duct, lamp, decor.
 - Backtest on real CCTV (Callao, Peru, M5.6, public domain): blind rule caught 0% of real falls; with the intensity check, 50% (pixel labels) / 100% (Claude labels); one clip, a sanity check.
 
 ## Limits

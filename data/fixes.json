@@ -73,5 +73,23 @@
     "effect": "rail",
     "perGroup": true,
     "source": "earthquakecountry.org/step1 (move items, restrain small objects)"
+  },
+  {
+    "id": "glass_away",
+    "label": "move seats and displays away from the glass (safety film as an upgrade)",
+    "costLow": 0,
+    "costHigh": 0,
+    "tier": "No cost",
+    "effect": "exposure",
+    "source": "ShakeOut recommended actions (stay away from windows); FEMA E-74 glazing"
+  },
+  {
+    "id": "ceiling_check",
+    "label": "ask the building owner to check the ceiling grid's bracing",
+    "costLow": 0,
+    "costHigh": 0,
+    "tier": "No cost",
+    "effect": "exposure",
+    "source": "FEMA E-74 suspended ceilings; ASCE 7 ch. 13"
   }
 ]

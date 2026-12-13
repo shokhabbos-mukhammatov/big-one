@@ -44,6 +44,7 @@ A big California quake is close to certain, and inside buildings that stay stand
    - Shaking at the address comes from USGS ShakeMap scenarios (Hayward M7.05 "HayWired", Northern San Andreas M7.9).
    - Whether each object slides, rocks or topples comes from rigid-block mechanics: Housner 1963 and Ishiyama 1982 for tipping thresholds, the ASCE 7-22 floor and shelf amplification factors, and friction ranges.
    - An intensity check from the 1931 Modified Mercalli scale adds the small, loose items the mechanics misses.
+   - The room itself counts too (FEMA E-74 nonstructural parts): window glass breaks from intensity VIII and unbraced ceiling tiles fall from VII (thresholds are our judgement, since one photo can't give the building's drift); ducts, pipes, pendant lamps and hung decor swing, and missing bracing is flagged. Their fixes (move seats away from glass, ask the owner to check bracing) cut exposure, not the break, so these hazards stay counted after fixes.
    - All of this runs in three versions of the shaking (about ±0.5 intensity level), so the app reports "falls in 2 of 3 futures" rather than a single guess.
 2. **FastPAN2 only renders that script.** Our tests showed it renders a stated consequence convincingly (3/3 clips) but invents none on its own (0/6). So the video shows the physics instead of deciding it.
 3. **A pixel check verifies every video, with no AI.** `lib/verify.mjs`:
@@ -102,9 +103,10 @@ Domain words are defined in [CONTEXT.md](CONTEXT.md).
 ## Results so far
 
 - **Red Bay Coffee shelf, 220 Montgomery St, San Andreas M7.9** (0.34 g, intensity VIII):
-  - 8 hazards → 0 with about $55–87 of fixes (run 0aa6234885de).
-  - Front-page clips: the after-fixes clip is seed 7, picked by hand over the top-ranked seed 42, in which railed bags fell (a worse error for a fixed room). The as-is clip was warped to follow the after clip's camera so the slider's halves line up (`scripts/steady.mjs`). Both start at 2.1 s: the after clip had a FastPAN2 jump cut at 2.0 s (scene-change score 0.38), where the calm opening hands over to the shaking.
-  - Pixel check: as it is, **7/7 decidable objects agree** (4 unclear), 10% unexplained change; after fixes, 4 agree and **2 are flagged** (railed bag rows slump flat, read as changed; Claude's second look says they stay), 12% unexplained. The seated man vanishes in both clips: a known world-model glitch the Claude check reports.
+  - 7 hazards → 1 with about $35–67 of fixes (run 52ad45c28d94). The one left is the storefront glass: the physics says it cracks at intensity 8.4 either way, and the fix (move seats away from it) cuts exposure, not the break.
+  - The room itself is in the run: window glass, ceiling duct, pendant lamp, menu sign and tapestry, besides shelf items, table items, stools and the cooler.
+  - Pixel check: as it is, **7/8 decidable objects agree** (6 unclear), 7% unexplained change; after fixes, 2 agree, **2 are flagged** (railed bags slump and jumble, read as changed), 10 unclear, 11% unexplained. FastPAN2 did not draw the predicted window crack in any of the 8 clips.
+  - Front-page clips: as it is = seed 42, after fixes = seed 7, chosen by looking at every seed: in the other three after seeds, fixed items fell or vanished. The as-is clip is warped to follow the after clip's camera so the slider's halves line up (`scripts/steady.mjs`); both start 2 frames in to skip FastPAN2's first-frame jump.
 - **Backtest, Lima/Callao M5.6 (2025), liquor-store CCTV** (public domain, Wikimedia Commons), 0.10 g at the camera:
 
   | Rule | Real falls caught (pixel labels / Claude labels) | Objects judged right (pixel / Claude) |

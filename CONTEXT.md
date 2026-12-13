@@ -6,7 +6,8 @@
 **Site**: the place being simulated: an address (or preset) resolved to a latitude and longitude, plus which floor of how many.
 **Shaking**: ground motion at the Site, read from the Source grid: PGA (peak ground acceleration, in g), PGV (peak ground velocity, in cm/s) and MMI (Modified Mercalli Intensity).
 **Room**: the photo of the space being simulated.
-**Object**: one thing in the Room that could move: a shelf item, furniture, a TV, a lamp. It has a size, a mount (floor, table, shelf, wall or hanging) and a surface.
+**Object**: one thing in the Room that could move: a shelf item, furniture, a TV, a lamp. It has a size, a mount (floor, table, shelf, wall, hanging or ceiling) and a surface.
+**Building part**: an Object that belongs to the room itself (FEMA E-74 nonstructural components): window glass, suspended ceiling tiles, ceiling ducts, pipes and sprinklers, pendant lamps, hung decorations. Glass and ceiling tiles get their Outcome from intensity, not mechanics, because one photo can't give the building's drift.
 **Demand**: the acceleration and velocity an Object feels. That's the Shaking amplified by the floor it's on and by the shelf it sits on.
 **Threshold**: the acceleration at which an Object starts to slide or rock, and the velocity it needs to topple.
 **Outcome**: what happens to an Object: stays, rattles, swings, slides, rocks, topples, falls, or breaks.
