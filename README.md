@@ -67,8 +67,8 @@ Domain words are defined in [CONTEXT.md](CONTEXT.md).
 ## Results so far
 
 - **Red Bay Coffee shelf, 220 Montgomery St, San Andreas M7.9** (0.34 g, intensity VIII):
-  - 7 hazards → 0 with about $55–67 of fixes.
-  - Pixel check: as it is, **10/10 objects agree**; after fixes, **9/9 agree**; about 10% and 7% unexplained change.
+  - 8 hazards → 0 with about $55–87 of fixes (run 0aa6234885de).
+  - Pixel check: as it is, **7/7 decidable objects agree** (4 unclear), 10% unexplained change; after fixes, 4 agree and **2 are flagged** (railed bag rows slump flat, read as changed; Claude's second look says they stay), 12% unexplained. The seated man vanishes in both clips: a known world-model glitch the Claude check reports.
 - **Backtest, Lima/Callao M5.6 (2025), liquor-store CCTV** (public domain, Wikimedia Commons), 0.10 g at the camera:
 
   | Rule | Real falls caught (pixel labels / Claude labels) | Objects judged right (pixel / Claude) |

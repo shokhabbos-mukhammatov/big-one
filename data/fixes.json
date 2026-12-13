@@ -1,9 +1,77 @@
 [
-  { "id": "strap", "label": "anti-tip furniture strap to a wall stud", "costLow": 8, "costHigh": 28, "tier": "Low cost", "effect": "anchored", "source": "earthquakecountry.org/step1; Home Depot listings, Dec 2026" },
-  { "id": "tv_strap", "label": "TV anti-tip strap", "costLow": 8, "costHigh": 25, "tier": "Low cost", "effect": "anchored", "source": "earthquakecountry.org/step1; Target/Walmart listings, Dec 2026" },
-  { "id": "rail", "label": "shelf-edge rail or shock-cord restraint", "costLow": 10, "costHigh": 10, "tier": "Low cost", "effect": "rail", "perGroup": true, "source": "earthquakecountry.org/step1; ReadyAmerica BoingBAR (3 x 36 in bars), Dec 2026" },
-  { "id": "putty", "label": "museum putty under the item", "costLow": 5, "costHigh": 9, "tier": "Low cost", "effect": "putty", "perGroup": true, "source": "earthquakecountry.org/step1; QuakeHOLD listings, Dec 2026" },
-  { "id": "latch", "label": "cabinet latch", "costLow": 5, "costHigh": 15, "tier": "Low cost", "effect": "anchored", "source": "earthquakecountry.org/step1" },
-  { "id": "move_low", "label": "move it to the floor or a low shelf", "costLow": 0, "costHigh": 0, "tier": "No cost", "effect": "moved", "source": "earthquakecountry.org/step1" },
-  { "id": "hook", "label": "closed earthquake picture hook", "costLow": 3, "costHigh": 6, "tier": "Low cost", "effect": "anchored", "source": "earthquakecountry.org/step1" }
+  {
+    "id": "strap",
+    "label": "anti-tip furniture strap to a wall stud",
+    "costLow": 8,
+    "costHigh": 28,
+    "tier": "Low cost",
+    "effect": "anchored",
+    "source": "earthquakecountry.org/step1; Home Depot listings, Dec 2026"
+  },
+  {
+    "id": "tv_strap",
+    "label": "TV anti-tip strap",
+    "costLow": 8,
+    "costHigh": 25,
+    "tier": "Low cost",
+    "effect": "anchored",
+    "source": "earthquakecountry.org/step1; Target/Walmart listings, Dec 2026"
+  },
+  {
+    "id": "rail",
+    "label": "shelf-edge rail or shock-cord restraint",
+    "costLow": 10,
+    "costHigh": 10,
+    "tier": "Low cost",
+    "effect": "rail",
+    "perGroup": true,
+    "source": "earthquakecountry.org/step1; ReadyAmerica BoingBAR (3 x 36 in bars), Dec 2026"
+  },
+  {
+    "id": "putty",
+    "label": "museum putty under the item",
+    "costLow": 5,
+    "costHigh": 9,
+    "tier": "Low cost",
+    "effect": "putty",
+    "perGroup": true,
+    "source": "earthquakecountry.org/step1; QuakeHOLD listings, Dec 2026"
+  },
+  {
+    "id": "latch",
+    "label": "cabinet latch",
+    "costLow": 5,
+    "costHigh": 15,
+    "tier": "Low cost",
+    "effect": "anchored",
+    "source": "earthquakecountry.org/step1"
+  },
+  {
+    "id": "move_low",
+    "label": "move it to the floor or a low shelf",
+    "costLow": 0,
+    "costHigh": 0,
+    "tier": "No cost",
+    "effect": "moved",
+    "source": "earthquakecountry.org/step1"
+  },
+  {
+    "id": "hook",
+    "label": "closed earthquake picture hook",
+    "costLow": 3,
+    "costHigh": 6,
+    "tier": "Low cost",
+    "effect": "anchored",
+    "source": "earthquakecountry.org/step1"
+  },
+  {
+    "id": "tray",
+    "label": "lipped tray (or clear the display table)",
+    "costLow": 0,
+    "costHigh": 20,
+    "tier": "Low cost",
+    "effect": "rail",
+    "perGroup": true,
+    "source": "earthquakecountry.org/step1 (move items, restrain small objects)"
+  }
 ]
