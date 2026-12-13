@@ -103,7 +103,7 @@ Domain words are defined in [CONTEXT.md](CONTEXT.md).
 
 - **Red Bay Coffee shelf, 220 Montgomery St, San Andreas M7.9** (0.34 g, intensity VIII):
   - 8 hazards → 0 with about $55–87 of fixes (run 0aa6234885de).
-  - Front-page clips: the after-fixes clip is seed 7, picked by hand over the top-ranked seed 42, in which railed bags fell (a worse error for a fixed room). The as-is clip was warped to follow the after clip's camera so the slider's halves line up (`scripts/steady.mjs`).
+  - Front-page clips: the after-fixes clip is seed 7, picked by hand over the top-ranked seed 42, in which railed bags fell (a worse error for a fixed room). The as-is clip was warped to follow the after clip's camera so the slider's halves line up (`scripts/steady.mjs`). Both start at 2.1 s: the after clip had a FastPAN2 jump cut at 2.0 s (scene-change score 0.38), where the calm opening hands over to the shaking.
   - Pixel check: as it is, **7/7 decidable objects agree** (4 unclear), 10% unexplained change; after fixes, 4 agree and **2 are flagged** (railed bag rows slump flat, read as changed; Claude's second look says they stay), 12% unexplained. The seated man vanishes in both clips: a known world-model glitch the Claude check reports.
 - **Backtest, Lima/Callao M5.6 (2025), liquor-store CCTV** (public domain, Wikimedia Commons), 0.10 g at the camera:
 
