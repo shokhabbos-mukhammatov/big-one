@@ -166,3 +166,7 @@ details.more > summary { cursor: pointer; font: 600 15px/1.4 var(--f-body); colo
 details.more[open] > summary { margin-bottom: 12px; }
 @media (max-width: 900px) { .big3, .charts, .tiles, .steps.tiles6 { grid-template-columns: 1fr; } .bar { grid-template-columns: 120px 1fr 60px; } }
 .big3 .n { font-size: clamp(28px, 3.3vw, 44px); white-space: nowrap; }
+/* no emoji icons: numbered steps and an accent bar instead */
+.steps.tiles6 { counter-reset: st; }
+.steps.tiles6 li::before { content: counter(st, decimal-leading-zero); counter-increment: st; display: block; font: 900 30px/1 var(--f-dot); color: #ff7a3d; margin-bottom: 10px; }
+.tiles > div { border-top: 3px solid #c2410c; }

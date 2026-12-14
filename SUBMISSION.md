@@ -5,7 +5,7 @@
 **One-line Description:**
 See the next Bay Area earthquake in your own room before it happens: USGS shaking plus physics decide what falls, FastPAN2 renders it from your photo, and a pixel check proves the video matches.
 
-**Track:** 🤖 Build an application
+**Track:** Build an application
 
 **Project Description:**
 Big One turns one photo of a room and its address into a verified earthquake simulation, then shows the cheap fixes that stop the damage.
@@ -16,13 +16,13 @@ Demo: a wine and gourmet shop at 220 Montgomery St. As it is: posters fall and b
 
 Who it's for: shops, warehouses, schools, offices and homes in California, where a magnitude 6.7+ Bay Area quake has a 72% chance by 2043 (USGS) and most injuries in standing buildings come from falling contents.
 
-**GitHub / Code Repo Link:** (push first; optional)
+**GitHub / Code Repo Link:** https://github.com/shokhabbos-mukhammatov/big-one
 
 ---
 
 ## X / LinkedIn post (draft; you post it)
 
-We built Big One at the @IFM_AI PAN 2 World Model Build Day 🌉
+We built Big One at the @IFM_AI PAN 2 World Model Build Day
 
 Photograph a room + give its address → USGS shaking + physics decide what falls → FastPAN2 renders that quake in YOUR room → a pixel check proves the video matches the physics → $73 of fixes, re-simulated.
 
