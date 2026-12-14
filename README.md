@@ -17,6 +17,39 @@ Built at the IFM PAN 2 World Model Build Day, Dec 13 2026.
 | **Demo** | Front page with a before/after slider of the same quake; app with live progress, danger map, pixel-check overlays and a report. | `npm run serve`, `npm run dev` |
 | **Honesty** | Every number on the page has a source or a command that reproduces it; limits are listed below, including where our own check flags our own videos. | [Limits](#limits-said-up-front) |
 
+## Pipeline at a glance
+
+```mermaid
+flowchart LR
+  A[Photo + address] --> B[USGS ShakeMap<br/>PGA · PGV · intensity]
+  A --> C[Claude reads the room<br/>objects · glass · lamps · decor]
+  B --> D[Physics × 3 futures<br/>slides · rocks · topples · breaks]
+  C --> D
+  D --> E[Timed raw caption]
+  E --> F[FastPAN2 renders<br/>from the real photo]
+  F --> G[Pixel check, no AI<br/>object by object]
+  D --> H[Fixes + prices]
+  H --> D
+  G --> I[Report · danger map · before/after]
+```
+
+## Repository map
+
+| Path | What it is |
+|---|---|
+| `lib/shaking.mjs` | USGS ShakeMap grids → shaking at a lat/lon; Census geocoding |
+| `lib/scene.mjs` | Claude vision → objects, sizes, mounts, boxes, building parts |
+| `lib/physics.mjs` | Pure rules: demand vs threshold → outcome per object in 3 futures; fixes |
+| `lib/script.mjs` | Outcomes → FastPAN2's timed 7-key raw caption |
+| `lib/render.mjs` | FastPAN2 (Reactor API) client, cached by content hash |
+| `lib/verify.mjs` | The pixel check (no ML): camera fit, presence, fall zones, unexplained change |
+| `lib/run.mjs`, `lib/backtest.mjs` | One run end to end; real-footage backtest |
+| `lib/*.test.mjs` | 19 unit tests (`npm test`) |
+| `server.mjs`, `web/` | API with live progress (SSE); React app; front page |
+| `scripts/` | CLI run, verify, backtest, accessibility check, page screenshots, clip alignment |
+| `public/llms.txt`, `llms.txt` | Plain-text summary for AI reviewers |
+| `CONTEXT.md` | Glossary of domain terms used in code and UI |
+
 ## Impact
 
 A big California quake is close to certain, and inside buildings that stay standing most harm comes from things that fall. The businesses hit hardest are full of shelves and racks.

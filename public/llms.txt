@@ -34,4 +34,5 @@ Photo + address -> USGS ShakeMap shaking at that address -> rigid-block mechanic
 ## Links
 - Front page: /
 - App: /app.html
+- Repo: https://github.com/shokhabbos-mukhammatov/big-one
 - Code: README.md, lib/ (physics.mjs, script.mjs, render.mjs, verify.mjs), CONTEXT.md (glossary)

@@ -165,3 +165,4 @@ details.more { margin-top: 14px; border: 1px solid var(--line); border-radius: 1
 details.more > summary { cursor: pointer; font: 600 15px/1.4 var(--f-body); color: #9fc1ff; }
 details.more[open] > summary { margin-bottom: 12px; }
 @media (max-width: 900px) { .big3, .charts, .tiles, .steps.tiles6 { grid-template-columns: 1fr; } .bar { grid-template-columns: 120px 1fr 60px; } }
+.big3 .n { font-size: clamp(28px, 3.3vw, 44px); white-space: nowrap; }
