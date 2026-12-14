@@ -116,6 +116,14 @@ node --env-file=.env scripts/backtest.mjs --video backtest/callao.webm --source 
 
 `.env` needs `ANTHROPIC_API_KEY` (to read the room and as a second-opinion check) and `REACTOR_API_KEY` (FastPAN2).
 
+## Demo video
+
+- **YouTube:** https://youtu.be/eSoLDggreLQ (2:18, narrated).
+- **How it was made:**
+  - App and page segments are recorded with Playwright and a visible cursor (`cache/demo/record3.mjs`).
+  - Narration uses Microsoft neural TTS via `edge-tts`.
+- **Remotion version:** `video/` (React, `@remotion/transitions`) adds animated stats, bar charts and a pipeline diagram over the same narration and clips. Render it with `cd video && npm i && npm run render`. Its large media assets (`public/*.mp4`, `*.wav`) are generated, not committed.
+
 ## How it's built
 
 | Module | Does |
